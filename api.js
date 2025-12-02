@@ -23,7 +23,7 @@ export function getPosts({ token }) {
     });
 }
 
-export function addPost() {
+export function addPost({ token, description, imageUrl }) {
   return fetch(postsHost, {
     method: "POST",
     headers: {
