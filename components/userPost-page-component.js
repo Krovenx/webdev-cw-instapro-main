@@ -1,7 +1,7 @@
 import { renderHeaderComponent } from "./header-component.js";
 import { posts, goToPage, user } from "../index.js";
 import { formatDistanceToNow } from "https://cdn.jsdelivr.net/npm/date-fns@2.29.3/esm/index.js";
-
+import { likeListener } from "./likeListener-page-component.js";
 export function renderUserPost({ appEl }) {
   // Определяем пользователя страницы
   const pageUser = posts[0]?.user; // Берём пользователя из первого поста
@@ -34,7 +34,9 @@ export function renderUserPost({ appEl }) {
             <li class="post">
               <!-- Заголовок поста БЕЗ клика -->
               <div class="post-header">
-                <img src="${post.user.imageUrl}" class="post-header__user-image">
+                <img src="${
+                  post.user.imageUrl
+                }" class="post-header__user-image">
                 <p class="post-header__user-name">${post.user.name}</p>
               </div>
               
@@ -77,4 +79,5 @@ export function renderUserPost({ appEl }) {
   renderHeaderComponent({
     element: document.querySelector(".header-container"),
   });
+    likeListener();
 }

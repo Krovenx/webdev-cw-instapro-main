@@ -2,7 +2,7 @@ import { USER_POSTS_PAGE } from "../routes.js";
 import { renderHeaderComponent } from "./header-component.js";
 import { posts, goToPage } from "../index.js";
 import { formatDistanceToNow } from "https://cdn.jsdelivr.net/npm/date-fns@2.29.3/esm/index.js";
-
+import { likeListener } from "./likeListener-page-component.js";
 export function renderPostsPageComponent({ appEl }) {
   // @TODO: реализовать рендер постов из api
   console.log("Актуальный список постов:", posts);
@@ -118,4 +118,6 @@ export function renderPostsPageComponent({ appEl }) {
       });
     });
   }
+    likeListener();
 }
+
