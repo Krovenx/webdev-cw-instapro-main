@@ -23,6 +23,23 @@ export function getPosts({ token }) {
     });
 }
 
+export function getUserPost({ userId, token }) {
+  return fetch(`${postsHost}/user-posts/${userId}`, {
+    headers: {
+      Authorization: token,
+    },
+  })
+    .then((response) => {
+      if (response.status === 401) {
+        throw new Error("Нет авторизации");
+      }
+      return response.json();
+    })
+    .then((data) => {
+      return data.posts;
+    });
+}
+
 export function addPost({ token, description, imageUrl }) {
   return fetch(postsHost, {
     method: "POST",
