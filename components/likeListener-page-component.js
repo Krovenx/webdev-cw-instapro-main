@@ -1,3 +1,5 @@
+import { user, goToPage } from "../index.js";
+import { AUTH_PAGE } from "../routes.js";
 
 export function likeListener() {
 
@@ -6,7 +8,12 @@ export function likeListener() {
   likeButtons.forEach(button => {
 
     button.addEventListener('click', function() {
-
+  if (!user) {
+        alert('Чтобы ставить лайки, необходимо авторизоваться');
+        goToPage(AUTH_PAGE);
+        return;
+      }
+      
       const countElement = this.parentElement.querySelector('strong');
       const imgElement = this.querySelector('img');
       
